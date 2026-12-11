@@ -8,6 +8,8 @@
 [ext_resource type="Texture2D" uid="uid://ch62hukvxcf4q" path="res://assets/icons/stats.svg" id="4_ljqyw"]
 [ext_resource type="PackedScene" uid="uid://c17syhqkms6af" path="res://scenes/stats/stats.tscn" id="6_k6d74"]
 
+[sub_resource type="ButtonGroup" id="ButtonGroup_mxjvo"]
+
 [node name="App" type="Control" unique_id=1676762228]
 layout_mode = 3
 anchors_preset = 15
@@ -17,41 +19,69 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_dmsei")
 
-[node name="WindowTabs" type="TabContainer" parent="." unique_id=870624275]
+[node name="Tabs" type="VBoxContainer" parent="." unique_id=276155890]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_constants/icon_max_width = 90
-theme_override_font_sizes/font_size = 80
-tab_alignment = 1
-current_tab = 0
-tabs_position = 1
-tab_0/icon = ExtResource("2_awiwq")
-tab_1/icon = ExtResource("3_k6d74")
-tab_2/icon = ExtResource("4_ljqyw")
 
-[node name="Gym" parent="WindowTabs" unique_id=1113400781 instance=ExtResource("1_1670a")]
+[node name="TabWindow" type="PanelContainer" parent="Tabs" unique_id=590787517]
 unique_name_in_owner = true
 layout_mode = 2
-metadata/_tab_index = 0
-metadata/_tab_name = ""
+size_flags_vertical = 3
 
-[node name="Settings" parent="WindowTabs" unique_id=1733283528 instance=ExtResource("2_dmsei")]
+[node name="Gym" parent="Tabs/TabWindow" unique_id=1113400781 instance=ExtResource("1_1670a")]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="Settings" parent="Tabs/TabWindow" unique_id=1733283528 instance=ExtResource("2_dmsei")]
 unique_name_in_owner = true
 visible = false
 layout_mode = 2
-metadata/_tab_index = 1
-metadata/_tab_name = ""
 
-[node name="Stats" parent="WindowTabs" unique_id=34621504 instance=ExtResource("6_k6d74")]
+[node name="Stats" parent="Tabs/TabWindow" unique_id=34621504 instance=ExtResource("6_k6d74")]
 unique_name_in_owner = true
 visible = false
 layout_mode = 2
-metadata/_tab_index = 2
-metadata/_tab_name = ""
+
+[node name="TabBar" type="HBoxContainer" parent="Tabs" unique_id=187747453]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="GymButton" type="Button" parent="Tabs/TabBar" unique_id=20644131]
+layout_mode = 2
+size_flags_horizontal = 3
+toggle_mode = true
+button_pressed = true
+action_mode = 0
+button_group = SubResource("ButtonGroup_mxjvo")
+icon = ExtResource("2_awiwq")
+icon_alignment = 1
+expand_icon = true
+
+[node name="SettingsButton" type="Button" parent="Tabs/TabBar" unique_id=2055530458]
+layout_mode = 2
+size_flags_horizontal = 3
+toggle_mode = true
+action_mode = 0
+button_group = SubResource("ButtonGroup_mxjvo")
+icon = ExtResource("3_k6d74")
+icon_alignment = 1
+expand_icon = true
+
+[node name="StatsButton" type="Button" parent="Tabs/TabBar" unique_id=1325923586]
+layout_mode = 2
+size_flags_horizontal = 3
+toggle_mode = true
+action_mode = 0
+button_group = SubResource("ButtonGroup_mxjvo")
+icon = ExtResource("4_ljqyw")
+icon_alignment = 1
+expand_icon = true
 
 [node name="Curtains" type="VBoxContainer" parent="." unique_id=1065198413]
 layout_mode = 1
@@ -77,3 +107,7 @@ self_modulate = Color(1, 1, 1, 0.39215687)
 layout_mode = 2
 size_flags_vertical = 3
 size_flags_stretch_ratio = 0.0
+
+[connection signal="pressed" from="Tabs/TabBar/GymButton" to="." method="_on_gym_button_pressed"]
+[connection signal="pressed" from="Tabs/TabBar/SettingsButton" to="." method="_on_settings_button_pressed"]
+[connection signal="pressed" from="Tabs/TabBar/StatsButton" to="." method="_on_stats_button_pressed"]

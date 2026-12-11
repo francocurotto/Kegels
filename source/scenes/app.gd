@@ -17,13 +17,30 @@ func _ready() -> void:
 #region signals callbacks
 ## Disabled window tabs when training starts.
 func on_train_started():
-	for i in $WindowTabs.get_tab_count():
-		$WindowTabs.set_tab_disabled(i, true)
+	for button in %TabBar.get_children():
+		button.disabled = true
 
 ## Enable window tabs when training ends.
 func on_train_ended():
-	for i in $WindowTabs.get_tab_count():
-		$WindowTabs.set_tab_disabled(i, false)
+	for button in %TabBar.get_children():
+		button.disabled = false
+
+func _on_gym_button_pressed() -> void:
+	on_tab_button_pressed(0)
+
+func _on_settings_button_pressed() -> void:
+	on_tab_button_pressed(1)
+
+func _on_stats_button_pressed() -> void:
+	on_tab_button_pressed(2)
+
+func on_tab_button_pressed(index):
+	var windows = %TabWindow.get_children()
+	# hide all windows
+	for window in windows:
+		window.visible = false
+	# enable the pressed widnow
+	windows[index].visible = true
 
 ## Handle app closing. Save settings and stats.
 func _notification(event):
