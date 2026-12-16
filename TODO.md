@@ -1,3 +1,4 @@
+- imporove settings theme
 - add icon
 - export
 - publish!
